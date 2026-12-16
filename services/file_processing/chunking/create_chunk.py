@@ -32,7 +32,8 @@ from .markdown_chunker import create_markdown_chunks
 from .json_chunker import create_json_chunks
 
 def create_chunks(text_content : str, relative_file_path_str : str, file_id : int) -> list[ChunkRawWithNoEmbedding]:
-    
+
+    # extracts the file extension from the path and converts it to lowercase
     suffix = Path(relative_file_path_str).suffix.lower()
 
     #is it python file --> AST chunking (ast.parse() raises SyntaxError when the Python source cannot be parsed)

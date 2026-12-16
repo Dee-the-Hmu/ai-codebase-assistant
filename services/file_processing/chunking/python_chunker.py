@@ -8,6 +8,7 @@ def create_python_chunks(text_content : str, file_id : int) -> list[ChunkRawWith
     
     tree = ast.parse(text_content) #tree = root of the syntax tree
 
+    # splits the file’s text into a list where each item is one line
     source_lines = text_content.splitlines()
 
     chunks_raw : list[ChunkRawWithNoEmbedding] = []

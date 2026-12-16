@@ -85,13 +85,13 @@ def create_chunks_with_embeddings(db : Session, chunk_datas_with_no_embeddings: 
         )
         searchable_texts.append(searchable_text)
 
-    # batch embeddings of all searchable_texts
+    # embeddings of all searchable_texts
     embeddings = embed_code_chunks(searchable_texts=searchable_texts)
 
     
     chunk_datas_with_embeddings = [] 
 
-    #creates ChunkCreates for all Chunks + their embeddings
+    #creates ChunkCreate Pydantic Objects for all Chunks + their embeddings
     for chunk_data_with_no_embedding, embedding in zip(chunk_datas_with_no_embeddings, embeddings, strict=True): #strict=True raise ValueError when the 2 lists have different lenghts
         
         chunk_datas_with_embeddings.append(ChunkCreate(

@@ -43,7 +43,7 @@ def ingest_repository(db : Session, github_url : str)-> Repository | None:
     if repo:
         return None 
     
-    #else, get_repository as json() -> dict
+    #else, get_repository (send HTTP requests and get respone as json() -> dict)
     repo_response_dict = get_repository(owner=owner, repo_name=repo_name)
 
     #check if (not a public repo)
@@ -57,6 +57,12 @@ def ingest_repository(db : Session, github_url : str)-> Repository | None:
     repository_obj = create_repo(db, repo_data=repo_create_pydantic_obj)
 
     #download the repo
+    """
+    creates a temporary folder 
+    downloads and extract the repo there 
+    ingest the files
+    then, auto deletes the folder when the "with". block ends
+    """
     with TemporaryDirectory() as temp_directory: 
         repo_root = download_and_extract_repo(
             owner=repo_create_pydantic_obj.owner, 

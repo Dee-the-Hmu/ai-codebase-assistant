@@ -15,7 +15,7 @@ BASE_URL = "https://api.github.com"
 
 #this dictionary of extra information will be sent with GitHub API request
 HEADERS = {
-    "Authorization": f"Bearer {settings.github_token}", #sends your github api token
+    "Authorization": f"Bearer {settings.github_token}", #sends your github api token in the Authorization Header
     "Accept": "application/vnd.github+json", #asks GitHub to return its standard JSON response format 
     "X-GitHub-Api-Version": "2022-11-28", #tells GitHub what REST API version your applicaiton expects 
 }
@@ -33,7 +33,7 @@ def get_repository(owner : str, repo_name : str) -> dict | None:
 
         #checks whether the HTTP request failed (does nothing for succesful response 200, raises HTTPError for errors)
         response.raise_for_status()
-        return response.json() # returns a Python dict
+        return response.json() # returns a Python dict (JSON response -> Python Object)
 
     except requests.RequestException as error:
         print(error)
